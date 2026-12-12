@@ -1,31 +1,47 @@
-import type { Metadata } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Instrument_Sans, Instrument_Serif } from "next/font/google";
+import { SITE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
+const displaySerif = Instrument_Serif({
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
+  weight: "400",
   style: ["normal", "italic"],
-  variable: "--font-cormorant",
+  variable: "--font-display-serif",
   display: "swap",
 });
 
-const inter = Inter({
+const instrument = Instrument_Sans({
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  variable: "--font-inter",
+  variable: "--font-instrument",
   display: "swap",
 });
 
-export const viewport = {
+export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  themeColor: "#EDEBE6",
 };
 
 export const metadata: Metadata = {
-  title: "Gracie's Footzoning | Holistic Wellness · Lehi, UT",
-  description:
-    "Footzoning sessions with Gracie — a deeply restorative practice that works through the body's energy systems to help you heal from the inside out. Located in Lehi, UT.",
+  metadataBase: new URL(SITE_URL),
+  title: SITE.title,
+  description: SITE.description,
+  alternates: { canonical: "/" },
+  // Share images come from app/opengraph-image.jpg and app/twitter-image.jpg.
+  openGraph: {
+    title: SITE.title,
+    description: SITE.description,
+    url: "/",
+    siteName: SITE.name,
+    type: "website",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE.title,
+    description: SITE.description,
+  },
 };
 
 export default function RootLayout({
@@ -34,7 +50,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${inter.variable}`}>
+    <html lang="en" className={`${displaySerif.variable} ${instrument.variable}`}>
       <body>{children}</body>
     </html>
   );

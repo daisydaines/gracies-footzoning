@@ -1,3 +1,8 @@
+/**
+ * Not rendered yet (see app/page.tsx). The entries below are placeholders
+ * carried over from the original site. Swap in real client quotes, with
+ * permission, before adding <Testimonials /> to the page.
+ */
 const testimonials = [
   {
     quote:
@@ -7,7 +12,7 @@ const testimonials = [
   },
   {
     quote:
-      "I was skeptical at first — but I could feel a difference immediately. It's deeply calming and surprisingly powerful. I leave every session feeling like myself again.",
+      "I was skeptical at first, but I could feel a difference immediately. It's deeply calming and surprisingly powerful. I leave every session feeling like myself again.",
     name: "Jessica T.",
     location: "American Fork, UT",
   },
@@ -21,88 +26,39 @@ const testimonials = [
 
 export default function Testimonials() {
   return (
-    <section style={{ backgroundColor: "#E4DDD5" }}>
-      <div className="max-w-7xl mx-auto px-6 py-14 md:px-16 md:py-20 lg:px-24">
-
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between" style={{ marginBottom: "3rem" }}>
-          <p
-            style={{
-              fontFamily: "var(--font-inter, sans-serif)",
-              fontSize: "0.6rem",
-              fontWeight: 500,
-              color: "#A08060",
-              letterSpacing: "0.25em",
-              textTransform: "uppercase",
-              marginBottom: "0.75rem",
-            }}
-          >
-            Client stories
-          </p>
-          <h2
-            style={{
-              fontFamily: "var(--font-cormorant, serif)",
-              fontWeight: 300,
-              fontSize: "clamp(2rem, 4vw, 3rem)",
-              color: "var(--text-dark)",
-              lineHeight: 1.1,
-            }}
-          >
-            What clients say
+    <section id="testimonials" className="bg-cream py-20 sm:py-28">
+      <div className="container-page">
+        <div className="reveal">
+          <p className="eyebrow">Kind words</p>
+          <h2 className="mt-5 text-[clamp(2.5rem,5.2vw,4.1rem)] leading-[1.02]">
+            What clients are <span className="accent">saying.</span>
           </h2>
         </div>
 
-        {/* Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-px" style={{ backgroundColor: "rgba(160,128,96,0.15)" }}>
-          {testimonials.map((t, i) => (
-            <div
-              key={i}
-              className="flex flex-col justify-between p-8 md:p-10"
-              style={{ backgroundColor: "#E4DDD5" }}
+        <ul className="mt-12 grid gap-5 lg:grid-cols-3 lg:gap-6">
+          {testimonials.map(({ quote, name, location }) => (
+            <li
+              key={name}
+              className="reveal flex flex-col rounded-[2rem] border border-tan/20 bg-cream-dark/60 p-7 sm:p-9"
             >
-              <p
-                style={{
-                  fontFamily: "var(--font-cormorant, serif)",
-                  fontWeight: 300,
-                  fontStyle: "italic",
-                  fontSize: "clamp(1.2rem, 2vw, 1.55rem)",
-                  color: "var(--text-dark)",
-                  lineHeight: 1.55,
-                  marginBottom: "2rem",
-                }}
+              <span
+                aria-hidden="true"
+                className="font-display text-6xl leading-none text-tan"
               >
-                &ldquo;{t.quote}&rdquo;
+                &ldquo;
+              </span>
+              <blockquote
+                className="mt-2 font-display text-xl leading-snug text-ink"
+              >
+                {quote}
+              </blockquote>
+              <p className="mt-auto pt-8 text-sm text-body">
+                <span className="block font-medium text-ink">{name}</span>
+                {location}
               </p>
-
-              <div>
-                <p
-                  style={{
-                    fontFamily: "var(--font-inter, sans-serif)",
-                    fontSize: "0.7rem",
-                    fontWeight: 500,
-                    color: "var(--text-dark)",
-                    letterSpacing: "0.08em",
-                  }}
-                >
-                  {t.name}
-                </p>
-                <p
-                  style={{
-                    fontFamily: "var(--font-inter, sans-serif)",
-                    fontSize: "0.6rem",
-                    fontWeight: 300,
-                    color: "#A08060",
-                    letterSpacing: "0.12em",
-                    marginTop: "0.2rem",
-                  }}
-                >
-                  {t.location}
-                </p>
-              </div>
-            </div>
+            </li>
           ))}
-        </div>
-
+        </ul>
       </div>
     </section>
   );

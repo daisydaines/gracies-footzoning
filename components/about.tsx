@@ -1,90 +1,77 @@
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
+import { SITE, bookingLinkProps } from "@/lib/site";
+
+const values = ["One-on-one", "Unhurried", "Tailored to you"];
+
 export default function About() {
   return (
-    <section id="about" style={{ backgroundColor: "#D8D0C6" }}>
-      <div className="grid grid-cols-1 md:grid-cols-2">
-        {/* Image */}
-        <div className="relative min-h-[260px] md:min-h-0 order-last md:order-first">
-          <img
-            src="/home_single.png"
-            alt="Gracie - Footzone practitioner"
-            className="w-full h-full object-cover object-center"
-            loading="lazy"
-            style={{ display: "block" }}
-          />
-          <div className="absolute inset-0" style={{ backgroundColor: "rgba(0,0,0,0.28)" }} />
-        </div>
+    <section id="about" className="bg-cream py-20 sm:py-28">
+      <div className="container-page grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+        {/* Copy */}
+        <div className="reveal lg:col-span-7">
+          <p className="eyebrow">About {SITE.practitioner}</p>
 
-        {/* Text */}
-        <div className="flex flex-col justify-center px-6 py-12 md:px-12 md:py-16 lg:px-16">
-          <p
-            style={{
-              fontFamily: "var(--font-inter, sans-serif)",
-              fontSize: "0.6rem",
-              fontWeight: 500,
-              color: "#A08060",
-              letterSpacing: "0.25em",
-              textTransform: "uppercase",
-              marginBottom: "1.25rem",
-            }}
-          >
-            About Gracie
-          </p>
-
-          <h2
-            style={{
-              fontFamily: "var(--font-cormorant, serif)",
-              fontWeight: 300,
-              fontSize: "clamp(2rem, 3.5vw, 2.8rem)",
-              lineHeight: 1.15,
-              color: "#2a342a",
-              marginBottom: "1.25rem",
-            }}
-          >
+          <h2 className="mt-5 text-[clamp(2.5rem,5.2vw,4.1rem)] leading-[1.02]">
             A healing touch,
             <br />
-            <em>rooted in intention.</em>
+            <span className="accent">rooted in intention.</span>
           </h2>
 
-          <p
-            style={{
-              fontFamily: "var(--font-inter, sans-serif)",
-              fontSize: "0.875rem",
-              fontWeight: 300,
-              color: "#6B5A48",
-              lineHeight: 1.85,
-              maxWidth: 420,
-              marginBottom: "1rem",
-            }}
-          >
-            Hi, I&apos;m Gracie. I&apos;m a certified footzone practitioner based in Lehi,
-            Utah. I came to footzoning after experiencing its profound effects
-            firsthand — and I&apos;ve since dedicated my practice to helping others
-            find that same relief, clarity, and deep restoration.
-          </p>
+          <div className="mt-7 max-w-xl space-y-5 text-[1.0625rem]">
+            <p>
+              Hi, I&apos;m Gracie. I&apos;m a certified footzone practitioner
+              based in Lehi, Utah. I came to footzoning after experiencing its
+              profound effects firsthand, and I&apos;ve since dedicated my
+              practice to helping others find that same relief, clarity, and
+              deep restoration.
+            </p>
+            <p>
+              Every session is one-on-one, unhurried, and tailored entirely to
+              you. You&apos;ll never feel rushed or like a number here.
+            </p>
+          </div>
 
-          <p
-            style={{
-              fontFamily: "var(--font-inter, sans-serif)",
-              fontSize: "0.875rem",
-              fontWeight: 300,
-              color: "#6B5A48",
-              lineHeight: 1.85,
-              maxWidth: 420,
-              marginBottom: "2rem",
-            }}
-          >
-            Every session is one-on-one, unhurried, and tailored entirely to
-            you. You&apos;ll never feel rushed or like a number here.
-          </p>
+          <ul className="mt-8 flex flex-wrap gap-2.5">
+            {values.map((value) => (
+              <li
+                key={value}
+                className="rounded-full border border-tan/30 px-4 py-2 text-sm font-medium text-forest"
+              >
+                {value}
+              </li>
+            ))}
+          </ul>
 
-          <a
-            href="https://calendly.com/graciehux5"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-dark"
-          >
-            Book with Gracie
-          </a>
+          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
+            <a {...bookingLinkProps} className="btn btn-primary">
+              Book with {SITE.practitioner}
+              <ArrowUpRight aria-hidden="true" className="size-4" />
+            </a>
+            <p
+              aria-hidden="true"
+              className="font-display text-4xl italic text-tan"
+            >
+              Gracie
+            </p>
+          </div>
+        </div>
+
+        {/* Image */}
+        <div className="reveal relative mx-auto w-full max-w-md lg:order-first lg:col-span-5 lg:max-w-none">
+          <div
+            aria-hidden="true"
+            className="arch absolute inset-0 translate-x-4 translate-y-4 border border-tan/40"
+          />
+          <div className="arch relative aspect-[4/5] overflow-hidden bg-cream-deep">
+            <Image
+              src="/images/home-single.webp"
+              alt="Gracie giving a footzone session at home"
+              fill
+              sizes="(min-width: 1024px) 38vw, (min-width: 640px) 28rem, 90vw"
+              className="object-cover"
+            />
+          </div>
         </div>
       </div>
     </section>
