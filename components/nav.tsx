@@ -1,171 +1,120 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import Link from "next/link";
-
-const links = [
-  { label: "About", href: "#about" },
-  { label: "What is Footzoning", href: "#what-is-footzoning" },
-  { label: "Services", href: "#services" },
-];
+import { useEffect, useState } from "react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import Logo from "@/components/logo";
+import { NAV_LINKS, SITE, bookingLinkProps } from "@/lib/site";
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close menu on resize to desktop
   useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= 768) setMenuOpen(false);
+    if (!menuOpen) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
     };
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
+    const onResize = () => {
+      if (window.innerWidth >= 1024) setMenuOpen(false);
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [menuOpen]);
 
   return (
-    <>
-      <nav
-        className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
-        style={{
-          backgroundColor:
-            scrolled || menuOpen ? "rgba(237,235,230,0.97)" : "transparent",
-          backdropFilter: scrolled || menuOpen ? "blur(8px)" : "none",
-          borderBottom:
-            scrolled || menuOpen
-              ? "1px solid rgba(160,128,96,0.15)"
-              : "none",
-        }}
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+      <div
+        className={`mx-auto max-w-6xl rounded-[1.75rem] border transition-[background-color,border-color,box-shadow] duration-500 sm:rounded-[2rem] ${
+          menuOpen
+            ? "border-tan/20 bg-cream shadow-[0_20px_50px_-20px_rgba(42,52,42,0.45)]"
+            : scrolled
+              ? "border-tan/20 bg-cream/85 shadow-[0_10px_40px_-18px_rgba(42,52,42,0.35)] backdrop-blur-md"
+              : "border-transparent bg-transparent"
+        }`}
       >
-        <div
-          className="max-w-7xl mx-auto px-6 md:px-16 flex items-center justify-between"
-          style={{ height: 72 }}
+        <nav
+          aria-label="Main"
+          className="flex h-14 items-center justify-between gap-4 pl-3 pr-2 sm:h-16 sm:pl-5 sm:pr-3"
         >
-          <Link
-            href="/"
-            style={{
-              fontFamily: "var(--font-cormorant, serif)",
-              fontSize: "1.15rem",
-              fontWeight: 500,
-              color: "#1E1610",
-              letterSpacing: "0.04em",
-              textDecoration: "none",
-            }}
-          >
-            Gracie&apos;s Footzoning
-          </Link>
+          <a href="#top" aria-label={`${SITE.name} home`} className="shrink-0">
+            <Logo />
+          </a>
 
-          {/* Desktop links */}
-          <div className="hidden md:flex items-center gap-10">
-            {links.map(({ label, href }) => (
-              <a
-                key={label}
-                href={href}
-                className="nav-link"
-                style={!scrolled ? { color: "rgba(237,235,230,0.82)" } : undefined}
-              >
-                {label}
-              </a>
+          <ul className="hidden items-center gap-8 lg:flex">
+            {NAV_LINKS.map(({ label, href }) => (
+              <li key={href}>
+                <a
+                  href={href}
+                  className="text-[0.9375rem] font-medium text-body transition-colors hover:text-ink"
+                >
+                  {label}
+                </a>
+              </li>
             ))}
-            <a
-              href="https://calendly.com/graciehux5"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-dark"
-              style={{
-                padding: "10px 24px",
-                fontSize: "0.65rem",
-                ...(!scrolled && {
-                  backgroundColor: "rgba(237,235,230,0.18)",
-                  color: "rgba(237,235,230,0.9)",
-                  outline: "1px solid rgba(237,235,230,0.4)",
-                }),
-              }}
-            >
-              Book
+          </ul>
+
+          <div className="flex items-center gap-1.5">
+            <a {...bookingLinkProps} className="btn btn-primary btn-sm">
+              <span>
+                Book<span className="hidden sm:inline"> a session</span>
+              </span>
+              <ArrowUpRight aria-hidden="true" className="size-4" />
             </a>
+
+            <button
+              type="button"
+              className="grid size-10 place-items-center rounded-full text-ink transition-colors hover:bg-cream-deep/60 lg:hidden"
+              onClick={() => setMenuOpen((open) => !open)}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+            >
+              {menuOpen ? (
+                <X aria-hidden="true" className="size-5" />
+              ) : (
+                <Menu aria-hidden="true" className="size-5" />
+              )}
+            </button>
           </div>
+        </nav>
 
-          {/* Mobile hamburger */}
-          <button
-            className="md:hidden flex flex-col justify-center gap-[5px] p-2"
-            onClick={() => setMenuOpen((o) => !o)}
-            aria-label="Toggle menu"
-          >
-            <span
-              style={{
-                display: "block",
-                width: 22,
-                height: 1,
-                backgroundColor: "#1E1610",
-                transition: "transform 0.3s, opacity 0.3s",
-                transform: menuOpen ? "rotate(45deg) translate(4px, 4px)" : "none",
-              }}
-            />
-            <span
-              style={{
-                display: "block",
-                width: 22,
-                height: 1,
-                backgroundColor: "#1E1610",
-                transition: "opacity 0.3s",
-                opacity: menuOpen ? 0 : 1,
-              }}
-            />
-            <span
-              style={{
-                display: "block",
-                width: 22,
-                height: 1,
-                backgroundColor: "#1E1610",
-                transition: "transform 0.3s, opacity 0.3s",
-                transform: menuOpen ? "rotate(-45deg) translate(4px, -4px)" : "none",
-              }}
-            />
-          </button>
-        </div>
-
-        {/* Mobile menu */}
         <div
-          className="md:hidden overflow-hidden transition-all duration-400"
-          style={{
-            maxHeight: menuOpen ? 360 : 0,
-            backgroundColor: "rgba(237,235,230,0.97)",
-          }}
+          id="mobile-menu"
+          hidden={!menuOpen}
+          className="border-t border-tan/15 px-5 pb-5 pt-2 lg:hidden"
         >
-          <div
-            className="flex flex-col px-6 pb-8 gap-6"
-            style={{ paddingTop: "1.5rem" }}
-          >
-            {links.map(({ label, href }) => (
-              <a
-                key={label}
-                href={href}
-                className="nav-link"
-                style={{ fontSize: "0.75rem" }}
-                onClick={() => setMenuOpen(false)}
-              >
-                {label}
-              </a>
+          <ul>
+            {NAV_LINKS.map(({ label, href }) => (
+              <li key={href} className="border-b border-tan/15 last:border-b-0">
+                <a
+                  href={href}
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center justify-between py-4 font-display text-2xl text-ink"
+                >
+                  {label}
+                  <ArrowUpRight aria-hidden="true" className="size-5 text-tan" />
+                </a>
+              </li>
             ))}
-            <a
-              href="https://calendly.com/graciehux5"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-dark"
-              style={{ padding: "13px 28px", fontSize: "0.65rem", textAlign: "center" }}
-              onClick={() => setMenuOpen(false)}
-            >
-              Book a Session
-            </a>
-          </div>
+          </ul>
+          <p className="pt-4 text-sm text-body">
+            In-home footzoning · {SITE.location}
+          </p>
         </div>
-      </nav>
-    </>
+      </div>
+    </header>
   );
 }

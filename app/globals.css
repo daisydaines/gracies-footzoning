@@ -1,136 +1,309 @@
 @import "tailwindcss";
 
+/* Palette is unchanged from the original site. Only how it is applied has changed. */
+@theme inline {
+  --color-cream: #edebe6;
+  --color-cream-dark: #e4ddd5;
+  --color-cream-deep: #d8d0c6;
+
+  --color-tan: #a08060;
+  --color-tan-light: #c4a882;
+  --color-tan-muted: #7a6a50;
+
+  --color-body: #6b5a48;
+  --color-ink: #2a342a;
+
+  --color-sage: #7e8b76;
+  --color-sage-hover: #6d7965;
+  --color-sage-mid: #5c6a57;
+  --color-forest: #3f4d3b;
+  --color-forest-deep: #3d4a38;
+
+  --font-display: var(--font-display-serif), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+
+  --animate-marquee: marquee 60s linear infinite;
+  --animate-spin-slow: spin 28s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @layer base {
-  :root {
-    --font-cormorant: 'Cormorant Garamond', serif;
-    --font-inter: 'Inter', sans-serif;
-
-    --cream: #EDEBE6;
-    --cream-dark: #E4DDD5;
-    --cream-deep: #D8D0C6;
-
-    --tan: #A08060;
-    --tan-light: #C4A882;
-    --tan-muted: #7A6A50;
-
-    /* warm brown kept only for body text — it reads well against cream */
-    --text-body: #6B5A48;
-
-    /* sage green palette */
-    --green: #7e8b76;        /* buttons, key accents */
-    --green-hover: #6d7965;  /* button hover */
-    --green-deep: #3f4d3b;   /* btn-light text, deep accents */
-    --green-footer: #3d4a38; /* footer */
-    --text-dark: #2a342a;    /* headings — very dark green, reads as near-black */
-
-    /* alias used by CSS classes below */
-    --section-dark: var(--green);
-  }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
   }
 
   body {
-    background-color: var(--cream);
-    color: var(--text-dark);
-    font-family: var(--font-inter, 'Inter', sans-serif);
+    background-color: var(--color-cream);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.7;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
-  h1, h2, h3, h4 {
-    font-family: var(--font-cormorant, 'Cormorant Garamond', serif);
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
     font-weight: 400;
+    color: var(--color-ink);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: var(--color-tan-light);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 }
 
-.btn-dark {
-  display: inline-block;
-  font-family: var(--font-inter, sans-serif);
-  font-size: 0.65rem;
-  font-weight: 500;
-  color: var(--cream);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  text-decoration: none;
-  background-color: var(--green);
-  padding: 14px 40px;
-  width: fit-content;
-  transition: background-color 0.25s;
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-body);
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 2rem;
+    height: 1px;
+    background-color: var(--color-tan);
+  }
+
+  .eyebrow-on-dark {
+    color: var(--color-cream);
+  }
+
+  .eyebrow-on-dark::before {
+    background-color: var(--color-tan-light);
+  }
+
+  .accent {
+    font-style: italic;
+    color: var(--color-tan);
+  }
+
+  .accent-on-dark {
+    font-style: italic;
+    color: var(--color-tan-light);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.75rem;
+    border-radius: 9999px;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease,
+      border-color 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .btn:active {
+    transform: translateY(0);
+  }
+
+  .btn svg {
+    transition: transform 0.25s ease;
+  }
+
+  .btn:hover svg {
+    transform: translate(2px, -2px);
+  }
+
+  .btn-primary {
+    background-color: var(--color-forest);
+    color: var(--color-cream);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-ink);
+  }
+
+  .btn-cream {
+    background-color: var(--color-cream);
+    color: var(--color-forest);
+  }
+
+  .btn-cream:hover {
+    background-color: var(--color-tan-light);
+    color: var(--color-ink);
+  }
+
+  .btn-outline {
+    border: 1px solid color-mix(in srgb, var(--color-forest) 35%, transparent);
+    color: var(--color-forest);
+  }
+
+  .btn-outline:hover {
+    background-color: var(--color-forest);
+    border-color: var(--color-forest);
+    color: var(--color-cream);
+  }
+
+  .btn-sm {
+    min-height: 2.5rem;
+    padding: 0.5rem 1.25rem;
+    font-size: 0.875rem;
+  }
+
+  .link-underline {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    text-underline-offset: 0.3em;
+    transition: text-decoration-color 0.2s ease;
+  }
+
+  .link-underline:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .arch {
+    border-radius: 999px 999px 1.75rem 1.75rem;
+  }
+
+  /* Hero entrance */
+  .rise {
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  /* FAQ */
+  .faq summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq .faq-icon {
+    transition: transform 0.3s ease;
+  }
+
+  .faq[open] .faq-icon {
+    transform: rotate(45deg);
+  }
+
+  .faq::details-content {
+    block-size: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      block-size 0.35s ease,
+      opacity 0.35s ease,
+      content-visibility 0.35s allow-discrete;
+  }
+
+  .faq[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
 }
 
-.btn-dark:hover {
-  background-color: var(--green-hover);
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
 }
 
-.btn-light {
-  display: inline-block;
-  font-family: var(--font-inter, sans-serif);
-  font-size: 0.7rem;
-  font-weight: 500;
-  color: var(--green-deep);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  text-decoration: none;
-  background-color: var(--cream);
-  padding: 16px 52px;
-  transition: background-color 0.25s;
+/* Scroll reveal: pure CSS, only where supported, so content is never hidden without it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
 }
 
-.btn-light:hover {
-  background-color: var(--tan-light);
-}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-.nav-link {
-  font-family: var(--font-inter, sans-serif);
-  font-size: 0.7rem;
-  font-weight: 400;
-  color: var(--tan-muted);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  text-decoration: none;
-  transition: color 0.2s;
-}
+  .rise,
+  .animate-marquee,
+  .animate-spin-slow {
+    animation: none !important;
+  }
 
-.nav-link:hover {
-  color: var(--text-dark);
-}
-
-.footer-link {
-  font-family: var(--font-inter, sans-serif);
-  font-size: 0.65rem;
-  font-weight: 400;
-  color: var(--tan-muted);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-.footer-link:hover {
-  color: var(--tan-light);
-}
-
-.service-card-btn {
-  display: inline-block;
-  font-family: var(--font-inter, sans-serif);
-  font-size: 0.65rem;
-  font-weight: 500;
-  color: var(--cream);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  text-decoration: none;
-  background-color: var(--green);
-  padding: 12px 32px;
-  transition: background-color 0.25s;
-}
-
-.service-card-btn:hover {
-  background-color: var(--green-hover);
+  .btn,
+  .btn svg {
+    transition: none;
+  }
 }

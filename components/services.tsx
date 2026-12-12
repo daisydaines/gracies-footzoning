@@ -1,152 +1,114 @@
-const services = [
-  {
-    name: "Kids Footzone",
-    duration: "$19",
-    description:
-      "A gentle, shorter session designed for little ones — the same caring touch as the basic session, paced and sized just right for kids.",
-    details: ["One-on-one session", "Full foot coverage", "20 minute session"],
-    bg: "#EDEBE6",
-  },
-  {
-    name: "Basic Footzone",
-    duration: "$29",
-    description:
-      "A focused session covering the primary signal points of the foot — a gentle introduction, ideal for first-timers or those seeking a lighter touch.",
-    details: ["One-on-one session", "Full foot coverage", "30 minute session"],
-    bg: "#E4DDD5",
-  },
-  {
-    name: "Extended Footzone",
-    duration: "$49",
-    description:
-      "A complete session working through the full anatomical map of the foot — deeper, slower, and more thorough for a full-body restoration.",
-    details: ["One-on-one session", "Full body energy mapping", "60 minute session"],
-    bg: "#D8D0C6",
-  },
-];
+import { ArrowUpRight, Check, Clock } from "lucide-react";
+import { services } from "@/lib/services";
+import { bookingLinkProps } from "@/lib/site";
 
 export default function Services() {
   return (
-    <section id="services" style={{ backgroundColor: "#EDEBE6" }}>
-      <div className="max-w-7xl mx-auto px-6 py-12 md:px-16 md:py-16 lg:px-24">
-        {/* Header */}
-        <div
-          className="flex flex-col md:flex-row md:items-end md:justify-between"
-          style={{ marginBottom: "2.5rem" }}
-        >
-          <p
-            style={{
-              fontFamily: "var(--font-inter, sans-serif)",
-              fontSize: "0.6rem",
-              fontWeight: 500,
-              color: "#A08060",
-              letterSpacing: "0.25em",
-              textTransform: "uppercase",
-              marginBottom: "0.75rem",
-            }}
-          >
-            Services
+    <section id="services" className="bg-cream-dark py-20 sm:py-28">
+      <div className="container-page">
+        <div className="reveal flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="eyebrow">Sessions &amp; pricing</p>
+            <h2 className="mt-5 text-[clamp(2.5rem,5.2vw,4.1rem)] leading-[1.02]">
+              Choose your <span className="accent">session.</span>
+            </h2>
+          </div>
+          <p className="max-w-sm">
+            Every session is one-on-one and held in the comfort of your own
+            home. Pick the length that suits you.
           </p>
-          <h2
-            style={{
-              fontFamily: "var(--font-cormorant, serif)",
-              fontWeight: 300,
-              fontSize: "clamp(2rem, 4vw, 3rem)",
-              color: "#2a342a",
-              lineHeight: 1.1,
-            }}
-          >
-            Choose your session
-          </h2>
         </div>
 
-        {/* Cards */}
-        <div
-          className="grid grid-cols-1 md:grid-cols-3 gap-px"
-          style={{ backgroundColor: "rgba(160,128,96,0.2)" }}
-        >
-          {services.map((service) => (
-            <div
-              key={service.name}
-              className="p-8 md:p-12 flex flex-col"
-              style={{ backgroundColor: service.bg }}
-            >
-              <div
-                className="flex items-start justify-between"
-                style={{ marginBottom: "1rem" }}
+        <ul className="mt-12 grid gap-5 md:mt-14 lg:grid-cols-3 lg:gap-6">
+          {services.map((service) => {
+            const dark = Boolean(service.featured);
+
+            return (
+              <li
+                key={service.name}
+                className={`reveal group flex flex-col rounded-[2rem] p-7 transition-transform duration-300 hover:-translate-y-1 sm:p-9 ${
+                  dark
+                    ? "bg-forest text-cream shadow-[0_40px_80px_-40px_rgba(42,52,42,0.7)]"
+                    : "border border-tan/20 bg-cream"
+                }`}
               >
+                <span
+                  className={`self-start rounded-full px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] ${
+                    dark ? "bg-cream/10 text-cream" : "bg-cream-dark text-body"
+                  }`}
+                >
+                  {service.tag}
+                </span>
+
                 <h3
-                  style={{
-                    fontFamily: "var(--font-cormorant, serif)",
-                    fontWeight: 400,
-                    fontSize: "1.75rem",
-                    color: "#2a342a",
-                    lineHeight: 1.1,
-                  }}
+                  className={`mt-8 text-[1.75rem] leading-tight ${
+                    dark ? "text-cream" : "text-ink"
+                  }`}
                 >
                   {service.name}
                 </h3>
-                <span
-                  style={{
-                    fontFamily: "var(--font-cormorant, serif)",
-                    fontWeight: 300,
-                    fontSize: "1.6rem",
-                    color: "var(--text-dark)",
-                    marginLeft: "1rem",
-                    whiteSpace: "nowrap",
-                    lineHeight: 1.1,
-                  }}
-                >
-                  {service.duration}
-                </span>
-              </div>
 
-              {/* Fixed min-height keeps both cards aligned */}
-              <p
-                style={{
-                  fontFamily: "var(--font-inter, sans-serif)",
-                  fontSize: "0.875rem",
-                  fontWeight: 300,
-                  color: "#6B5A48",
-                  lineHeight: 1.8,
-                  marginBottom: "1.75rem",
-                  minHeight: "4.5em",
-                }}
-              >
-                {service.description}
-              </p>
-
-              <ul style={{ listStyle: "none", marginBottom: "2rem" }}>
-                {service.details.map((d) => (
-                  <li
-                    key={d}
-                    style={{
-                      fontFamily: "var(--font-inter, sans-serif)",
-                      fontSize: "0.75rem",
-                      color: "#A08060",
-                      letterSpacing: "0.05em",
-                      paddingBottom: "0.5rem",
-                      borderBottom: "1px solid rgba(160,128,96,0.2)",
-                      marginBottom: "0.5rem",
-                    }}
+                <p className="mt-3 flex items-end justify-between gap-4">
+                  <span
+                    className={`font-display text-6xl leading-none tracking-tight ${
+                      dark ? "text-tan-light" : "text-ink"
+                    }`}
                   >
-                    {d}
-                  </li>
-                ))}
-              </ul>
+                    {service.price}
+                  </span>
+                  <span
+                    className={`inline-flex items-center gap-1.5 whitespace-nowrap pb-1.5 text-sm font-medium ${
+                      dark ? "text-cream/80" : "text-body"
+                    }`}
+                  >
+                    <Clock aria-hidden="true" className="size-4" strokeWidth={1.5} />
+                    {service.minutes}
+                  </span>
+                </p>
 
-              <a
-                href="https://calendly.com/graciehux5"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="service-card-btn"
-                style={{ marginTop: "auto" }}
-              >
-                Book this session
-              </a>
-            </div>
-          ))}
-        </div>
+                <p
+                  className={`mt-6 text-[0.9375rem] leading-relaxed lg:min-h-[7.75rem] ${
+                    dark ? "text-cream/80" : "text-body"
+                  }`}
+                >
+                  {service.description}
+                </p>
+
+                <ul
+                  className={`mb-9 mt-7 space-y-3 border-t pt-7 text-[0.9375rem] ${
+                    dark ? "border-cream/15" : "border-tan/20"
+                  }`}
+                >
+                  {service.details.map((detail) => (
+                    <li key={detail} className="flex items-center gap-3">
+                      <span
+                        className={`grid size-5 shrink-0 place-items-center rounded-full ${
+                          dark
+                            ? "bg-cream/15 text-cream"
+                            : "bg-cream-dark text-forest"
+                        }`}
+                      >
+                        <Check aria-hidden="true" className="size-3" strokeWidth={2.5} />
+                      </span>
+                      {detail}
+                    </li>
+                  ))}
+                </ul>
+
+                <a
+                  {...bookingLinkProps}
+                  className={`btn mt-auto w-full ${
+                    dark ? "btn-cream" : "btn-outline"
+                  }`}
+                  aria-label={`Book the ${service.name}, ${service.price}`}
+                >
+                  Book this session
+                  <ArrowUpRight aria-hidden="true" className="size-4" />
+                </a>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );
